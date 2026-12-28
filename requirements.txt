@@ -1,0 +1,15 @@
+# Colab already has torch, torchvision, transformers, numpy, scipy, pandas, matplotlib and PyYAML.
+# Nothing is pinned on purpose: Geosubprobe's pins (numpy 1.26.4, scipy 1.13.1, scikit-image 0.24.0)
+# have no Python 3.13 builds. Do NOT run `pip install -r` on Geosubprobe's own requirements.txt.
+torch
+torchvision
+transformers>=4.53   # first release with V-JEPA 2
+numpy
+scipy
+pandas
+matplotlib
+pyyaml
+loguru               # imported by Geosubprobe's metrics
+einops               # imported by Geosubprobe's model utilities
+mat73                # reads nyu_depth_v2_labeled.mat (create_nyu_pkl.py)
+pytest

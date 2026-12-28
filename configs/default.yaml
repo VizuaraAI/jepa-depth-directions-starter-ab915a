@@ -1,0 +1,38 @@
+# The approved protocol. These values are fixed before the main runs.
+# Change nothing here between models: identical settings are the whole point.
+
+data:
+  image_size: 480          # NYU frames are 480x640, centre-cropped to 480x480 (Geosubprobe's setting)
+  max_depth: 10.0          # depths above 10 m are ignored, as in Geosubprobe
+  limit_train: null        # set to a small number only for a quick smoke test
+  limit_test: null
+
+models: [dinov2, mae, ijepa, vjepa2]
+
+cache:
+  chunk_images: 32         # images per file; one lost file costs at most 32 images of work
+  batch_size: 8
+  mirror_to_drive: true    # copy finished chunks to Google Drive
+  drive_budget_gb: 11      # never put more than this much cache on Drive (all models together)
+
+probe:                     # Geosubprobe's linear probe: 256 depth bins, one linear layer
+  n_bins: 256
+  min_depth: 0.001
+  epochs: 10
+  warmup_epochs: 1.5
+  lr: 0.0005
+  batch_size: 8
+
+subspace:
+  ks: [0, 1, 2, 4, 8, 16, 32, 64, 128]
+  recovery_target: 0.95
+  random_seed: 0           # draws the k random directions of the control
+  min_gap: 0.01            # if full score minus k=0 score is below this, recovery is not defined
+
+seeds: [8]                 # Geosubprobe's default seed; one seed for every probe first
+repeat_seeds: [9, 10]      # later, four-layer probe only
+
+paths:                     # Colab defaults; the environment variables in brackets override them
+  geosubprobe: /content/Geosubprobe                       # [GEOSUBPROBE_DIR]
+  local: /content/depth_directions                        # [DEPTHDIRS_LOCAL] fast session disk
+  drive: /content/drive/MyDrive/depth_directions          # [DEPTHDIRS_DRIVE] survives the session
